@@ -53,7 +53,7 @@
     },
     "wrong": {
       "mode": "chunk",
-      "mutate": "reorder-first-group",
+      "mutate": "sort-outputs-ascending",
       "operation": "sum-by-group"
     }
   },
