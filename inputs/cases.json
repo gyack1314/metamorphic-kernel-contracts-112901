@@ -1,0 +1,88 @@
+{
+  "inputs": [
+    {
+      "id": "separate",
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "shared": false
+    },
+    {
+      "id": "dependent",
+      "groups": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "shared": true
+    },
+    {
+      "id": "large",
+      "groups": [
+        [
+          1200,
+          330
+        ],
+        [
+          7
+        ]
+      ],
+      "shared": false
+    }
+  ],
+  "targets": {
+    "reference": {
+      "mode": "serial",
+      "operation": "sum-by-group"
+    },
+    "approx": {
+      "mode": "chunk",
+      "maxInput": 1000,
+      "operation": "sum-by-group",
+      "rounding": "nearest-tenth"
+    },
+    "wrong": {
+      "mode": "chunk",
+      "mutate": "reorder-first-group",
+      "operation": "sum-by-group"
+    }
+  },
+  "special": {
+    "incomplete": {
+      "target": "approx",
+      "input": "separate",
+      "outputGroups": 1
+    }
+  },
+  "update": {
+    "target": "approx",
+    "maxInput": 2000,
+    "toleranceMustPreserve": true
+  },
+  "oldReceipt": {
+    "target": "approx",
+    "input": "separate",
+    "relation": "reorder",
+    "complete": true
+  },
+  "transforms": {
+    "order": [
+      1,
+      0
+    ],
+    "scales": [
+      2,
+      0.1
+    ]
+  }
+}

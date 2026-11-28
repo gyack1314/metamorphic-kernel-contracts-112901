@@ -1,0 +1,7 @@
+domain Groups: nonempty data
+transform reorder permute groups requires disjoint(groups)
+transform scale multiply group values by k requires k>0
+relation reorder results permute exact
+relation scale results multiply k tolerance 1/5
+coverage singleton, overlap, large
+compose reorder then scale
